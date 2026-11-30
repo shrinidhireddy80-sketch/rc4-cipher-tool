@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RC4 Encryption & Decryption</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>RC4 Cipher Tool</h1>
+        <p class="subtitle">Python Flask Backend + HTML/CSS Frontend</p>
+
+        <form method="POST" action="/">
+            <div class="row">
+                <div class="form-group">
+                    <label for="mode">Operation Mode</label>
+                    <select id="mode" name="mode">
+                        <option value="encrypt" {% if mode == 'encrypt' %}selected{% endif %}>Encrypt</option>
+                        <option value="decrypt" {% if mode == 'decrypt' %}selected{% endif %}>Decrypt</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="format">Ciphertext Format</label>
+                    <select id="format" name="format">
+                        <option value="hex" {% if fmt == 'hex' %}selected{% endif %}>Hexadecimal</option>
+                        <option value="base64" {% if fmt == 'base64' %}selected{% endif %}>Base64</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="key">Secret Key</label>
+                <input type="text" id="key" name="key" placeholder="e.g., Wiki" value="{{ key }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="text">Input Text (Plaintext or Ciphertext)</label>
+                <textarea id="text" name="text" rows="4" placeholder="Enter message or ciphertext..." required>{{ text }}</textarea>
+            </div>
+
+            <button type="submit">Run RC4</button>
+        </form>
+
+        {% if error %}
+        <div class="alert error">{{ error }}</div>
+        {% endif %}
+
+        {% if result %}
+        <div class="output-box">
+            <label>Output Result</label>
+            <textarea rows="4" readonly>{{ result }}</textarea>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
